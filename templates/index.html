@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}DealShield - Home{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="container">
+        <div class="animate-fade-in delay-1">
+            <h1>Don't Get Fooled by <br><span class="highlight">Fake Discounts</span></h1>
+        </div>
+
+        <div class="animate-fade-in delay-2">
+            <p>
+                Our advanced tool analyzes pricing patterns, history, and seller ratings to identify if a discount is
+                genuine or artificially inflated. Shop smarter.
+            </p>
+        </div>
+
+        <div class="animate-fade-in delay-3" style="margin-bottom: 60px;">
+            <a href="/predict_page" class="btn btn-primary" style="font-size: 1.2rem; padding: 15px 40px;">
+                Analyze a Product <i class="fas fa-arrow-right" style="margin-left: 10px;"></i>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

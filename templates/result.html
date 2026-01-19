@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Analysis Result - DealShield{% endblock %}
+
+{% block content %}
+<div class="container result-container">
+    <div class="glass-card animate-fade-in" style="max-width: 700px; margin: 0 auto;">
+
+        {% if error %}
+        <div style="color: var(--danger-color); font-size: 1.5rem; margin-bottom: 20px;">
+            <i class="fas fa-exclamation-triangle"></i> Error
+        </div>
+        <p>{{ error }}</p>
+        <div style="margin-top: 30px;">
+            <a href="/predict_page" class="btn btn-outline">Try Again</a>
+        </div>
+        {% else %}
+
+        <div style="margin-bottom: 30px;">
+            <h2
+                style="margin-bottom: 10px; color: var(--text-secondary); font-size: 1rem; text-transform: uppercase; letter-spacing: 2px;">
+                Detection Result</h2>
+
+            {% if result.is_fake %}
+            <div class="badge badge-fake">
+                <i class="fas fa-exclamation-circle"></i> SUSPICIOUS DISCOUNT
+            </div>
+            {% else %}
+            <div class="badge badge-genuine">
+                <i class="fas fa-check-circle"></i> GENUINE DISCOUNT
+            </div>
+            {% endif %}
+        </div>
+
+        <h1 style="font-size: 3rem; margin-bottom: 10px;">
+            {{ result.discount_percentage }}% <span style="font-size: 1.5rem; color: var(--text-secondary);">OFF</span>
+        </h1>
+        <p style="color: var(--text-secondary);">
+            Original: ₹{{ result.original_price }} &nbsp; ➔ &nbsp; Discounted: <span
+                style="color: white; font-weight: bold;">₹{{ result.discounted_price }}</span>
+        </p>
+
+        <div class="confidence-meter">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                <span>Confidence</span>
+                <span>{{ result.confidence }}%</span>
+            </div>
+            <div class="confidence-bar-bg">
+                <div class="confidence-bar-fill"
+                    style="width: 0%; background-color: {% if result.is_fake %} var(--danger-color) {% else %} var(--success-color) {% endif %};"
+                    data-width="{{ result.confidence }}"></div>
+            </div>
+        </div>
+
+        <div
+            style="margin-top: 40px; text-align: left; background: rgba(0,0,0,0.2); padding: 20px; border-radius: 12px;">
+            <h4 style="margin-bottom: 10px;"><i class="fas fa-lightbulb" style="color: #fbbf24;"></i> Analysis Insights
+            </h4>
+            <ul style="list-style: none; color: var(--text-secondary);">
+                {% if result.is_fake %}
+                <li style="margin-bottom: 8px;">• The original price seems artificially inflated compared to market
+                    history.</li>
+                <li style="margin-bottom: 8px;">• Price pattern shows potential manipulation significantly exceeding
+                    normal variance.</li>
+                <li>• Seller rating or history patterns match known suspicious behaviors.</li>
+                {% else %}
+                <li style="margin-bottom: 8px;">• The discount aligns with standard market fluctuations.</li>
+                <li style="margin-bottom: 8px;">• Price history over the last 90 days supports this as a legitimate
+                    drop.</li>
+                <li>• Seller metrics are consistent with reliable vendors.</li>
+                {% endif %}
+            </ul>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <a href="/predict_page" class="btn btn-primary">Check Another Product</a>
+        </div>
+
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
